@@ -1502,116 +1502,186 @@
         </div>
     </section>
 
-    <!-- ==================== SPRINT CARD ==================== -->
-    <section id="sprint" class="card-shell theme-cyan">
-        <span class="card-top-badge badge-cyan">✦ Accelerated Academic Track • 48-Hour Rapid Response</span>
-        
-        <h2 class="card-shell-title" style="margin: 0.4rem 0 0.8rem; font-size: 1.65rem;">
-            Problem-Set &amp; Midterm Diagnostic Sprint
-        </h2>
-
-        <div class="sprint-lines-block">
-            <div class="sprint-line-item">
-                <span class="sprint-line-bullet">✦</span>
-                <strong>Facing an urgent problem-set deadline, midterm exam, or proof roadblock?</strong>
-            </div>
-            <div class="sprint-line-item">
-                <span class="sprint-line-bullet">✦</span>
-                <span>Book a high-intensity 60-minute private 1-on-1 diagnostic tuition sprint with Dr. D. Samanta.</span>
-            </div>
-            <div class="sprint-line-item">
-                <span class="sprint-line-bullet">✦</span>
-                <span>Resolve conceptual bottlenecks, verify derivations, and master proof mechanics.</span>
-            </div>
+    <!-- ==================== SECTION 8: TRACK A (MENTORSHIP & DIAGNOSTIC SPRINTS) ==================== -->
+    <section id="track-a" class="card-shell theme-navy">
+        <div class="card-shell-header">
+            <span class="card-top-badge badge-cyan">✦ Track A • Structured Academic Mentorship &amp; Sprints</span>
+            <h2 class="card-shell-title">Winter 2026–27 (Jan 2027) Mentorship &amp; Diagnostic Support</h2>
+            <p class="card-shell-sub">
+                Select an engagement pathway below to inspect full details, schedule slots, or submit an academic evaluation request with Dr. Dhabalendu Samanta.
+            </p>
         </div>
 
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;">
-            <div class="sprint-price-tag">
-                $40 <span>/ hour (Pay-As-You-Go)</span>
-            </div>
-
-            <button type="button" 
-                    class="btn-consult" 
-                    id="sprintToggleBtn"
-                    onclick="toggleSprintForm()" 
-                    style="background: #0284c7; padding: 0.80rem 1.6rem; font-size: 0.90rem; cursor: pointer; border: none;">
-                Request 48-Hour Sprint ↓
-            </button>
-        </div>
-
-        <div id="sprintFormContainer" class="inbuilt-form-container">
-            <h4 style="font-size: 1.15rem; color: var(--navy-dark); margin-bottom: 0.8rem;">
-                Dispatch Urgent Sprint Intake Form
-            </h4>
-            <form id="sprintDispatchForm" onsubmit="handleSprintSubmit(event)">
-                <div class="inbuilt-form-grid">
-                    <div class="form-group">
-                        <label>Your Full Name * <span style="font-size: 0.72rem; color: #15803d; font-weight: 600; text-transform: none; letter-spacing: normal;">(🔒 Strictly Confidential)</span></label>
-                        <input type="text" id="sp_name" required placeholder="e.g., Alex Johnson">
-                    </div>
-                    <div class="form-group">
-                        <label>Academic Email *</label>
-                        <input type="email" id="sp_email" required placeholder="e.g., alex@university.edu">
-                    </div>
-                    <div class="form-group">
-                        <label>University &amp; Degree *</label>
-                        <input type="text" id="sp_univ" required placeholder="e.g., Stanford / BS Physics">
-                    </div>
-                    <div class="form-group">
-                        <label>Imminent Deadline *</label>
-                        <input type="text" id="sp_deadline" required placeholder="e.g., This Friday 4:00 PM EST">
-                    </div>
+        <!-- 3 CLICKABLE PATHWAY CARDS OPENING DEDICATED MODALS -->
+        <div class="track-cards-grid">
+            <!-- CARD 1: 20-MINUTE DIAGNOSTIC -->
+            <div class="track-trigger-card accent-green" onclick="openTrackAModal('diagnostic')" role="button" tabindex="0">
+                <div>
+                    <span class="card-top-badge badge-green" style="margin-bottom: 0.6rem;">Complimentary Evaluation</span>
+                    <h3 class="track-trigger-title">Complimentary 20-Minute Diagnostic Consultation</h3>
+                    <p class="track-trigger-desc">
+                        1-on-1 syllabus alignment, coordinate-free baseline check, and academic fit evaluation before committing to a mentorship plan.
+                    </p>
                 </div>
-
-                <div class="form-group" style="margin-bottom: 1.2rem;">
-                    <label>Specific Problem, Proof, or Conceptual Roadblock *</label>
-                    <textarea id="sp_details" rows="3" required placeholder="Briefly describe the theorem, derivation, or problem-set topic you need resolved in this 60-min sprint..."></textarea>
-                </div>
-
-                <button type="submit" 
-                        id="sprintSubmitBtn"
-                        class="btn-consult" 
-                        style="background: var(--navy-primary); border: none; padding: 0.75rem 1.6rem; font-size: 0.90rem;">
-                    Dispatch Urgent Sprint Request →
+                <button type="button" class="btn-consult" style="background: var(--accent-green); width: 100%; border: none; font-size: 0.85rem; text-align: center;">
+                    Open Diagnostic Details →
                 </button>
+            </div>
 
-                <div id="sprintSuccessBox" class="form-success-box">
-                    ✦ Submission Received. Your academic request has been dispatched directly to Dr. Samanta. Expect an email reply with slot confirmation or further instructions within 12–24 hours.
+            <!-- CARD 2: WINTER 2026-27 COHORT -->
+            <div class="track-trigger-card accent-navy" onclick="openTrackAModal('cohort')" role="button" tabindex="0">
+                <div>
+                    <span class="card-top-badge badge-cyan" style="margin-bottom: 0.6rem;">Capped at 5 Learners</span>
+                    <h3 class="track-trigger-title">Winter 2026–27 (Jan 2027) Cohort &amp; Mentorship</h3>
+                    <p class="track-trigger-desc">
+                        Structured 1-on-1 term mastery via Semester Pay-Per-Class ($40/hr) or Flagship Full Semester Mentorship ($1,000/semester).
+                    </p>
                 </div>
-            </form>
+                <button type="button" class="btn-consult" style="background: var(--navy-primary); width: 100%; border: none; font-size: 0.85rem; text-align: center;">
+                    View Cohort Tracks →
+                </button>
+            </div>
+
+            <!-- CARD 3: FOCUSED DIAGNOSTIC SPRINT -->
+            <div class="track-trigger-card accent-cyan" onclick="openTrackAModal('sprint')" role="button" tabindex="0">
+                <div>
+                    <span class="card-top-badge badge-cyan" style="margin-bottom: 0.6rem;">48-Hour Rapid Response</span>
+                    <h3 class="track-trigger-title">Focused Diagnostic Sprint</h3>
+                    <p class="track-trigger-desc">
+                        Urgent problem sets, midterms, finals, or proof bottlenecks resolved in a focused 60-minute session ($40/hr Pay-As-You-Go).
+                    </p>
+                </div>
+                <button type="button" class="btn-consult" style="background: var(--accent-cyan); width: 100%; border: none; font-size: 0.85rem; text-align: center;">
+                    Request 48-Hour Sprint →
+                </button>
+            </div>
+        </div>
+
+        <!-- CALENDAR WRAPPER (UNLOCKED UPON VERIFIED STUDENT ID) -->
+        <div id="cohort-scheduler-frame" class="scheduler-wrapper" style="display: none; padding: 1.5rem;">
+            <div class="calendly-inline-widget" 
+                 data-url="https://calendly.com/dhabalendu/20min?hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1&background_color=f7f3ea&text_color=0f172a&primary_color=1e3a8a"
+                 style="min-width:320px;height:700px;width:100%;">
+            </div>
+        </div>
+
+        <!-- CLASSROOM DELIVERY & INSTRUCTION -->
+        <div class="classroom-inset-card">
+            <span class="card-top-badge badge-cyan" style="margin-bottom: 0.4rem;">✦ Classroom Delivery &amp; Instruction</span>
+            
+            <div class="delivery-grid">
+                <div class="delivery-item">
+                    <h4>💻 Classroom Delivery</h4>
+                    <p>Live 1-on-1 private sessions conducted via <strong>Google Meet</strong> or <strong>Zoom</strong>.</p>
+                </div>
+                <div class="delivery-item">
+                    <h4>✍️ High-Definition Instruction</h4>
+                    <p>HD digital pen-tablet whiteboard derivations &amp; <strong>Interactive 3D Linear Algebra Studio</strong>.</p>
+                </div>
+                <div class="delivery-item">
+                    <h4>📄 Complete Deliverables</h4>
+                    <p>Complete vectorized <strong>Lecture Notes in PDF</strong> delivered after every class.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TUITION FEES & INVOICING -->
+        <div class="tuition-invoicing-note">
+            💳 <strong>Tuition Fees &amp; Invoicing:</strong> Official invoices containing verified international bank wire details (SWIFT / BIC / Wire Transfer) are issued directly to the student or university sponsor post-consultation upon mutual agreement of syllabus and schedule. Payments are processed securely via <strong>Direct International Bank Wire / Electronic Transfer</strong>.
         </div>
     </section>
 
-    <!-- ==================== FREE 20-MIN DIAGNOSTIC CONSULTATION ==================== -->
-    <section id="trial" class="card-shell theme-green">
-        <span class="card-top-badge badge-green">✦ Complimentary Academic Trial • 1-on-1 Evaluation</span>
-        
-        <h2 class="card-shell-title" style="margin: 0.4rem 0 0.6rem; font-size: 1.65rem;">
-            Book Your Free 20-Minute Diagnostic Consultation
-        </h2>
-        
-        <!-- IMPROVEMENT 5: "MUTUAL FIT" PSYCHOLOGY INSTEAD OF "IF QUALIFIED" -->
-        <p class="card-shell-sub" style="margin-bottom: 1.2rem;">
-            Map your university syllabus, diagnose proof roadblocks, and evaluate mathematical invariants with Dr. Dhabalendu Samanta before enrolling in 1-on-1 tuition. Following a successful evaluation of mutual fit, admitted students will receive a verified Unique Student ID to finalize their class schedule.
-        </p>
-
-        <div style="text-align: center; margin: 1.2rem 0 0.4rem;">
-            <button type="button" 
-                    id="trialFormToggleBtn"
-                    class="btn-consult" 
-                    onclick="toggleTrialForm()" 
-                    style="background: var(--accent-green); padding: 0.8rem 1.8rem; font-size: 0.92rem; border: none;">
-                Open Diagnostic Request Form ↓
-            </button>
+    <!-- ==================== SECTION 9: TRACK B (RESEARCH GUIDANCE & CONSULTANCY) ==================== -->
+    <section id="track-b" class="card-shell theme-indigo">
+        <div class="card-shell-header">
+            <span class="card-top-badge badge-indigo">✦ Track B • Research &amp; R&amp;D Advisory</span>
+            <h2 class="card-shell-title">Academic Mentoring, Research Guidance, and Consultancy Services</h2>
+            <p class="card-shell-sub">
+                Rigorous advisory support on problem formulation, mathematical foundations, modelling, and technical architecture—from inception to delivery—with Dr. Dhabalendu Samanta.
+            </p>
         </div>
 
-        <div id="trialFormContainer" class="inbuilt-form-container">
-            <h4 style="font-size: 1.15rem; color: var(--navy-dark); margin-bottom: 0.4rem;">
-                Dispatch Free 20-Minute Diagnostic Audit Request
+        <p style="font-size: 0.92rem; color: var(--navy-dark); margin-bottom: 0.4rem;">
+            <strong>Who It Serves:</strong> Graduate and doctoral scholars, independent researchers, academic institutions, and industry/R&amp;D teams.
+        </p>
+
+        <div class="track-b-scope-grid">
+            <div class="track-b-scope-item">
+                <h4>✦ Mathematical Foundations</h4>
+                <p>Mathematics, Modelling, and Statistics—from rigorous theoretical formulation to analytical validation.</p>
+            </div>
+            <div class="track-b-scope-item">
+                <h4>✦ Computational Platforms</h4>
+                <p>Open computational platforms (including Colab, CoCalc), general-purpose scientific tools, and domain-specific tools.</p>
+            </div>
+            <div class="track-b-scope-item">
+                <h4>✦ Application Domains</h4>
+                <p>Science &amp; Engineering, Data Science, Artificial Intelligence, and Quantum Computing.</p>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <button type="button" 
+                    class="btn-consult" 
+                    onclick="openTrackBModal()" 
+                    style="background: var(--accent-indigo); border: none; padding: 0.85rem 1.7rem; font-size: 0.92rem;">
+                Request Research / Advisory Scoping →
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 10: DIRECT FACULTY ADVISORY ==================== -->
+    <section class="card-shell" style="padding: 0; background: transparent; border: none; box-shadow: none; margin-bottom: 3.5rem;">
+        <div class="direct-inquiry-card">
+            <span class="card-top-badge badge-amber" style="margin-bottom: 0.5rem;">✦ Direct Faculty Advisory &amp; Dispatch</span>
+            
+            <h4 style="font-size: 1.15rem; color: var(--navy-dark); margin-bottom: 0.35rem;">
+                Direct Faculty Advisory
             </h4>
-            <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 1.0rem;">
-                Submit your course profile. Dr. Samanta reviews every consultation request personally.
+            <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 1.0rem;">
+                Prefer direct communication, or experiencing scheduling issues?
             </p>
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dhabalendu@gmail.com&su=[ASMI%20Advisory]%20Direct%20Inquiry" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   style="background: #ffffff; color: var(--navy-dark); text-decoration: none; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #e2dcd0;">
+                    ✉ Open in Gmail
+                </a>
+
+                <button type="button" 
+                        onclick="copyFacultyEmail()" 
+                        id="copyBtn" 
+                        style="background: #ffffff; border: 1.5px solid #e2dcd0; color: var(--slate-body); padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;">
+                    <span id="copyBtnText">📋 Copy: dhabalendu@gmail.com</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL 1: 20-MIN DIAGNOSTIC CONSULTATION ==================== -->
+    <div id="diagnosticModal" class="modal-overlay" onclick="if(event.target===this) closeModal('diagnosticModal')">
+        <div class="modal-card modal-card-wide" style="border-top-color: var(--accent-green);">
+            <button type="button" class="modal-close-btn" onclick="closeModal('diagnosticModal')" aria-label="Close">&times;</button>
+            <span class="card-top-badge badge-green">✦ Complimentary Evaluation · 1-on-1 Academic Fit Check</span>
+            <h3 style="font-size: 1.5rem; color: var(--navy-dark); margin-bottom: 0.5rem;">
+                20-Minute Diagnostic Consultation
+            </h3>
+            <p style="font-size: 0.90rem; color: #475569; line-height: 1.55;">
+                Map your university syllabus or Winter 2026–27 (Jan 2027) preparation goals, identify proof or conceptual bottlenecks, and evaluate mutual fit with Dr. Dhabalendu Samanta before committing to a mentorship plan.
+            </p>
+
+            <div class="modal-bullet-box">
+                <strong>What We Cover in 20 Minutes:</strong>
+                <ul>
+                    <li>Quick baseline check on coordinate-free intuition vs. mechanical computation</li>
+                    <li>Review of your course syllabus, upcoming exams, or proof challenges</li>
+                    <li>Clear recommendation between Winter 2026–27 Cohort Mentorship and a Focused Diagnostic Sprint</li>
+                </ul>
+                <p style="margin-top: 0.7rem; font-size: 0.83rem; color: #1e3a8a;">
+                    <strong>After Mutual Fit:</strong> Admitted learners receive a verified Student ID to schedule sessions and receive an official international wire/electronic invoice.
+                </p>
+            </div>
 
             <form id="trialDispatchForm" onsubmit="handleTrialSubmit(event)">
                 <div class="inbuilt-form-grid">
@@ -1633,12 +1703,12 @@
                     </div>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 1.0rem;">
+                <div class="form-group" style="margin-bottom: 0.9rem;">
                     <label>Primary Syllabus Roadblock / Goal *</label>
                     <textarea id="tr_goal" rows="3" required placeholder="Describe your primary syllabus roadblock, upcoming exam hurdles, or proof challenges..."></textarea>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 1.2rem;">
+                <div class="form-group" style="margin-bottom: 1.1rem;">
                     <label>Any Other Specific Query (Optional)</label>
                     <input type="text" id="tr_query" placeholder="e.g., Preferred timezones, specific theorem discussions, etc.">
                 </div>
@@ -1646,8 +1716,8 @@
                 <button type="submit" 
                         id="trialSubmitBtn"
                         class="btn-consult" 
-                        style="background: var(--accent-green); border: none; padding: 0.75rem 1.6rem; font-size: 0.90rem;">
-                    Request Free Diagnostic Vetting Call →
+                        style="background: var(--accent-green); border: none; padding: 0.78rem 1.6rem; font-size: 0.90rem;">
+                    Request Free 20-Minute Diagnostic →
                 </button>
 
                 <div id="trialSuccessBox" class="form-success-box">
@@ -1655,160 +1725,170 @@
                 </div>
             </form>
         </div>
-    </section>
+    </div>
 
-    <!-- ==================== COHORT ADMISSIONS & SCHEDULING ==================== -->
-    <section id="cohort" class="card-shell theme-navy">
-        
-        <span class="card-top-badge badge-cyan">✦ Winter 2026 Cohort Strictly Capped at 5 Students</span>
-
-        <h2 class="card-shell-title" style="margin-bottom: 0.4rem; font-size: 1.65rem;">
-            Cohort Admissions &amp; Semester Scheduling
-        </h2>
-        <!-- IMPROVEMENT 6: REMOVED "university" -->
-        <p class="card-shell-sub" style="margin-bottom: 1.4rem;">
-            Direct, private 1-on-1 tuition and comprehensive curriculum mastery with Dr. Dhabalendu Samanta. Choose your preferred semester tuition structure below:
-        </p>
-
-        <!-- TWO PATHWAYS UNIFIED UNDER A VERIFIED STUDENT ID GATE -->
-        <div class="admissions-grid">
-            
-            <!-- PATHWAY 1: SEMESTER PAY-PER-CLASS -->
-            <div class="pathway-enroll-card">
-                <div>
-                    <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 0.3rem;">
-                        Semester Flexible Track
-                    </div>
-                    <h3 style="font-size: 1.35rem; color: var(--navy-dark); font-weight: 700; margin-bottom: 0.4rem;">
-                        Semester Pay-Per-Class
-                    </h3>
-                    <div class="pathway-rate-display">$40 <span>/ class (hour)</span></div>
-                    
-                    <p style="font-size: 0.86rem; color: #475569; line-height: 1.5; margin-bottom: 1.0rem;">
-                        Continuous 1-on-1 syllabus pacing with complete flexibility to pay class-by-class as you learn.
-                    </p>
-
-                    <!-- IMPROVEMENT 7: REFINED SCAN-FRIENDLY BULLETS -->
-                    <ul class="pathway-perks-list">
-                        <li><span>✓</span> <strong>Private 1-on-1 Tracking:</strong> Paced continuously across your term</li>
-                        <li><span>✓</span> <strong>Zero Upfront Lock-In:</strong> Complete session-by-session flexibility</li>
-                        <li><span>✓</span> <strong>Post-Class Assets:</strong> Vectorized PDF lecture notes delivered after class</li>
-                        <li><span>✓</span> <strong>Interactive 3D Studio:</strong> Visual simulations during class</li>
-                    </ul>
-                </div>
-
-                <button type="button" 
-                        class="btn-consult" 
-                        onclick="openStudentIdModal('Semester Pay-Per-Class')"
-                        style="background: var(--navy-primary); width: 100%; text-align: center; border: none; padding: 0.75rem 1.0rem; font-size: 0.88rem;">
-                    Schedule Class Slots using Student ID →
-                </button>
-            </div>
-
-            <!-- PATHWAY 2: FULL SEMESTER MENTORSHIP COHORT -->
-            <div class="pathway-enroll-card featured">
-                <div>
-                    <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-primary); margin-bottom: 0.3rem;">
-                        Flagship Cohort Mentorship
-                    </div>
-                    <h3 style="font-size: 1.35rem; color: var(--navy-dark); font-weight: 700; margin-bottom: 0.4rem;">
-                        Full Semester Mentorship
-                    </h3>
-                    
-                    <div class="pathway-rate-display">$1,000 <span>/ Semester</span></div>
-                    <div class="pathway-installment-pill">Payable in two equal installments of $500</div>
-
-                    <p style="font-size: 0.86rem; color: #475569; line-height: 1.5; margin-bottom: 1.0rem;">
-                        Comprehensive 1-on-1 term mastery strictly capped at 5 students.
-                    </p>
-
-                    <!-- IMPROVEMENT 7: REFINED FLAGSHIP BULLETS -->
-                    <ul class="pathway-perks-list">
-                        <li><span>✓</span> <strong>3 Dedicated Hours / Week:</strong> Reserved on Dr. Samanta's master calendar</li>
-                        <li><span>✓</span> <strong>Guaranteed 35+ Hours:</strong> Extendable at zero added charges through finals</li>
-                        <li><span>✓</span> <strong>Adaptive Pedagogy:</strong> Instruction customized strictly to your baseline &amp; syllabus</li>
-                        <li><span>✓</span> <strong>Priority Support:</strong> Direct WhatsApp &amp; Email access for proof verification &amp; queries</li>
-                        <li><span>✓</span> <strong>Complete Coverage:</strong> Coursework, Midterm Sprints, Finals Prep, Notes &amp; Assignments</li>
-                        <li><span>✓</span> <strong>Interactive 3D Studio:</strong> Comprehensive visual simulation guidance across all 6 Units</li>
-                    </ul>
-                </div>
-
-                <button type="button" 
-                        class="btn-consult" 
-                        onclick="openStudentIdModal('Full Semester Mentorship')"
-                        style="background: #15803d; width: 100%; text-align: center; border: none; padding: 0.75rem 1.0rem; font-size: 0.88rem;">
-                    Schedule Class Slots using Student ID →
-                </button>
-            </div>
-
-        </div>
-
-        <!-- CALENDAR WRAPPER (UNLOCKED UPON VERIFIED STUDENT ID) -->
-        <div id="cohort-scheduler-frame" class="scheduler-wrapper" style="display: none; padding: 1.5rem;">
-            
-            <div class="calendly-inline-widget" 
-                 data-url="https://calendly.com/dhabalendu/20min?hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1&background_color=f7f3ea&text_color=0f172a&primary_color=1e3a8a"
-                 style="min-width:320px;height:700px;width:100%;">
-            </div>
-        </div>
-
-        <!-- TUITION FEES & INVOICING -->
-        <div class="tuition-invoicing-note">
-            💳 <strong>Tuition Fees &amp; Invoicing:</strong> Official invoices containing verified international bank wire details (SWIFT / BIC / Wire Transfer) are issued directly to the student or university sponsor post-consultation upon mutual agreement of syllabus and schedule. Payments are processed securely via <strong>Direct International Bank Wire / Electronic Transfer</strong>.
-        </div>
-
-        <!-- CLASSROOM DELIVERY -->
-        <div class="classroom-inset-card">
-            <span class="card-top-badge badge-cyan" style="margin-bottom: 0.4rem;">✦ Classroom Delivery &amp; Instruction</span>
-            
-            <div class="delivery-grid">
-                <div class="delivery-item">
-                    <h4>💻 Classroom Delivery</h4>
-                    <p>Live 1-on-1 private sessions conducted via <strong>Google Meet</strong> or <strong>Zoom</strong>.</p>
-                </div>
-                <div class="delivery-item">
-                    <h4>✍️ High-Definition Instruction</h4>
-                    <p>HD digital pen-tablet whiteboard derivations &amp; <strong>Highly interactive 3D Linear Algebra Studio</strong>.</p>
-                </div>
-                <div class="delivery-item">
-                    <h4>📄 Complete Deliverables</h4>
-                    <p>Complete vectorized <strong>Lecture Notes in PDF</strong> delivered after every class.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- DIRECT ADVISORY -->
-        <div class="direct-inquiry-card">
-            <span class="card-top-badge badge-amber" style="margin-bottom: 0.5rem;">✦ Direct Faculty Advisory &amp; Dispatch</span>
-            
-            <h4 style="font-size: 1.15rem; color: var(--navy-dark); margin-bottom: 0.35rem;">
-                Direct Faculty Advisory
-            </h4>
-            <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 1.0rem;">
-                Prefer direct communication, or experiencing scheduling issues?
+    <!-- ==================== MODAL 2: WINTER 2026-27 COHORT & MENTORSHIP ==================== -->
+    <div id="cohortModal" class="modal-overlay" onclick="if(event.target===this) closeModal('cohortModal')">
+        <div class="modal-card modal-card-wide">
+            <button type="button" class="modal-close-btn" onclick="closeModal('cohortModal')" aria-label="Close">&times;</button>
+            <span class="card-top-badge badge-cyan">✦ Winter 2026–27 (Jan 2027) Cohort Strictly Capped at 5 Students</span>
+            <h3 style="font-size: 1.5rem; color: var(--navy-dark); margin-bottom: 0.35rem;">
+                Cohort Admissions &amp; Semester Scheduling
+            </h3>
+            <p style="font-size: 0.90rem; color: #475569; margin-bottom: 0.5rem;">
+                Structured 1-on-1 mentorship and syllabus mastery with Dr. Dhabalendu Samanta for the January 2027 term.
             </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dhabalendu@gmail.com&su=[ASMI%20Tuition]%20Enrollment%20Inquiry" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   style="background: #ffffff; color: var(--navy-dark); text-decoration: none; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #e2dcd0;">
-                    ✉ Open in Gmail
-                </a>
 
-                <button type="button" 
-                        onclick="copyFacultyEmail()" 
-                        id="copyBtn" 
-                        style="background: #ffffff; border: 1.5px solid #e2dcd0; color: var(--slate-body); padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;">
-                    <span id="copyBtnText">📋 Copy: dhabalendu@gmail.com</span>
-                </button>
+            <div class="admissions-grid">
+                <!-- LEFT CARD: SEMESTER FLEXIBLE TRACK -->
+                <div class="pathway-enroll-card">
+                    <div>
+                        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 0.25rem;">
+                            Semester Flexible Track
+                        </div>
+                        <h4 style="font-size: 1.25rem; color: var(--navy-dark); font-weight: 700; margin-bottom: 0.35rem;">
+                            Semester Pay-Per-Class
+                        </h4>
+                        <div class="pathway-rate-display">$40 <span>/ class (hour)</span></div>
+                        <p style="font-size: 0.84rem; color: #475569; line-height: 1.5; margin-bottom: 0.8rem;">
+                            Continuous 1-on-1 syllabus pacing with complete flexibility to pay class-by-class as you learn.
+                        </p>
+                        <ul class="pathway-perks-list">
+                            <li><span>✓</span> <strong>1-on-1 Tracking:</strong> Paced continuously across your term</li>
+                            <li><span>✓</span> <strong>Zero Upfront Lock-In:</strong> Complete session-by-session flexibility</li>
+                            <li><span>✓</span> <strong>Post-Class Assets:</strong> Vectorized PDF lecture notes delivered after class</li>
+                            <li><span>✓</span> <strong>Interactive 3D Studio:</strong> Visual simulations during class</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <button type="button" 
+                                class="btn-consult" 
+                                onclick="closeModal('cohortModal'); openStudentIdModal('Semester Pay-Per-Class');"
+                                style="background: var(--navy-primary); width: 100%; text-align: center; border: none; padding: 0.72rem 1.0rem; font-size: 0.86rem;">
+                            Schedule Class Slots using Student ID →
+                        </button>
+                        <div style="text-align: center; margin-top: 0.6rem;">
+                            <a href="javascript:void(0)" onclick="closeModal('cohortModal'); openTrackAModal('diagnostic');" style="font-size: 0.80rem; color: var(--navy-primary); font-weight: 600;">
+                                New Applicant? Start with 20-Min Diagnostic →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT CARD: FLAGSHIP COHORT MENTORSHIP -->
+                <div class="pathway-enroll-card featured">
+                    <div>
+                        <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-primary); margin-bottom: 0.25rem;">
+                            Flagship Cohort Mentorship
+                        </div>
+                        <h4 style="font-size: 1.25rem; color: var(--navy-dark); font-weight: 700; margin-bottom: 0.35rem;">
+                            Full Semester Mentorship
+                        </h4>
+                        <div class="pathway-rate-display">$1,000 <span>/ Semester</span></div>
+                        <div class="pathway-installment-pill">Payable in two equal installments of $500</div>
+                        <p style="font-size: 0.84rem; color: #475569; line-height: 1.5; margin-bottom: 0.8rem;">
+                            Comprehensive 1-on-1 term mastery strictly capped at 5 students.
+                        </p>
+                        <ul class="pathway-perks-list">
+                            <li><span>✓</span> <strong>3 Dedicated Hours / Week:</strong> Reserved on Dr. Samanta's master calendar</li>
+                            <li><span>✓</span> <strong>Guaranteed 35+ Hours:</strong> Extendable at zero added charges through finals</li>
+                            <li><span>✓</span> <strong>Adaptive Pedagogy:</strong> Instruction customized strictly to your baseline &amp; syllabus</li>
+                            <li><span>✓</span> <strong>Priority Support:</strong> Direct WhatsApp &amp; Email access for proof verification &amp; queries</li>
+                            <li><span>✓</span> <strong>Complete Coverage:</strong> Coursework, Midterm Sprints, Finals Prep, Notes &amp; Assignments</li>
+                            <li><span>✓</span> <strong>Interactive 3D Studio:</strong> Comprehensive visual simulation guidance across all 6 Units</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <button type="button" 
+                                class="btn-consult" 
+                                onclick="closeModal('cohortModal'); openStudentIdModal('Full Semester Mentorship');"
+                                style="background: #15803d; width: 100%; text-align: center; border: none; padding: 0.72rem 1.0rem; font-size: 0.86rem;">
+                            Schedule Class Slots using Student ID →
+                        </button>
+                        <div style="text-align: center; margin-top: 0.6rem;">
+                            <a href="javascript:void(0)" onclick="closeModal('cohortModal'); openTrackAModal('diagnostic');" style="font-size: 0.80rem; color: var(--accent-green); font-weight: 600;">
+                                New Applicant? Start with 20-Min Diagnostic →
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- ==================== STUDENT ID MODAL GATE ==================== -->
-    <div id="studentIdModal" class="modal-overlay">
+    <!-- ==================== MODAL 3: FOCUSED DIAGNOSTIC SPRINT ==================== -->
+    <div id="sprintModal" class="modal-overlay" onclick="if(event.target===this) closeModal('sprintModal')">
+        <div class="modal-card modal-card-wide" style="border-top-color: var(--accent-cyan);">
+            <button type="button" class="modal-close-btn" onclick="closeModal('sprintModal')" aria-label="Close">&times;</button>
+            <span class="card-top-badge badge-cyan">✦ Accelerated Track · 48-Hour Rapid Response</span>
+            <h3 style="font-size: 1.5rem; color: var(--navy-dark); margin-bottom: 0.4rem;">
+                Focused Diagnostic Sprint
+            </h3>
+
+            <div class="sprint-lines-block">
+                <div class="sprint-line-item">
+                    <span class="sprint-line-bullet">✦</span>
+                    <strong>Facing an urgent problem-set deadline, midterm or final exam, or proof bottleneck?</strong>
+                </div>
+                <div class="sprint-line-item">
+                    <span class="sprint-line-bullet">✦</span>
+                    <span>Book a focused 60-minute individual session with Dr. Dhabalendu Samanta.</span>
+                </div>
+                <div class="sprint-line-item">
+                    <span class="sprint-line-bullet">✦</span>
+                    <span>Resolve conceptual bottlenecks, verify derivations, and master proof mechanics.</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.2rem;">
+                <div class="sprint-price-tag">$40 <span>/ hour (Pay-As-You-Go)</span></div>
+            </div>
+
+            <form id="sprintDispatchForm" onsubmit="handleSprintSubmit(event)">
+                <div class="inbuilt-form-grid">
+                    <div class="form-group">
+                        <label>Your Full Name * <span style="font-size: 0.72rem; color: #15803d; font-weight: 600; text-transform: none; letter-spacing: normal;">(🔒 Strictly Confidential)</span></label>
+                        <input type="text" id="sp_name" required placeholder="e.g., Alex Johnson">
+                    </div>
+                    <div class="form-group">
+                        <label>Academic Email *</label>
+                        <input type="email" id="sp_email" required placeholder="e.g., alex@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label>University &amp; Degree *</label>
+                        <input type="text" id="sp_univ" required placeholder="e.g., Stanford / BS Physics">
+                    </div>
+                    <div class="form-group">
+                        <label>Imminent Deadline *</label>
+                        <input type="text" id="sp_deadline" required placeholder="e.g., This Friday 4:00 PM EST">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.1rem;">
+                    <label>Specific Problem, Proof, or Conceptual Roadblock *</label>
+                    <textarea id="sp_details" rows="3" required placeholder="Briefly describe the theorem, derivation, or problem-set topic you need resolved in this 60-min sprint..."></textarea>
+                </div>
+
+                <button type="submit" 
+                        id="sprintSubmitBtn"
+                        class="btn-consult" 
+                        style="background: var(--accent-cyan); border: none; padding: 0.78rem 1.6rem; font-size: 0.90rem;">
+                    Request 48-Hour Sprint →
+                </button>
+
+                <div id="sprintSuccessBox" class="form-success-box">
+                    ✦ Submission Received. Your urgent sprint request has been dispatched directly to Dr. Samanta. Expect an email reply with slot confirmation or further instructions within 12–24 hours.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: STUDENT ID GATE ==================== -->
+    <div id="studentIdModal" class="modal-overlay" onclick="if(event.target===this) closeStudentIdModal()">
         <div class="modal-card">
-            <button type="button" class="modal-close-btn" onclick="closeStudentIdModal()">&times;</button>
+            <button type="button" class="modal-close-btn" onclick="closeStudentIdModal()" aria-label="Close">&times;</button>
             
             <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-primary); margin-bottom: 0.4rem;">
                 ✦ Verified Cohort Access Gate
@@ -1824,16 +1904,16 @@
             <form onsubmit="handleStudentIdValidation(event)">
                 <div class="form-group" style="margin-bottom: 0.8rem;">
                     <label>Unique Student ID *</label>
-                    <input type="text" id="modal_student_id" placeholder="e.g., ASMI-2026-XXXX" required>
+                    <input type="text" id="modal_student_id" placeholder="e.g., ASMI-2027-XXXX" required>
                 </div>
 
                 <div id="modalIdError" style="display: none; color: #dc2626; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.9rem; line-height: 1.4;">
                     Access restricted. Please complete your 20-Min Diagnostic Session to receive an ID.
                 </div>
 
-                <div style="display: flex; gap: 0.8rem; justify-content: flex-end; align-items: center; margin-top: 1.0rem;">
-                    <a href="#trial" onclick="closeStudentIdModal()" style="font-size: 0.84rem; color: var(--navy-primary); text-decoration: underline; margin-right: auto;">
-                        Need an ID? Book Diagnostic Call →
+                <div style="display: flex; gap: 0.8rem; justify-content: flex-end; align-items: center; margin-top: 1.0rem; flex-wrap: wrap;">
+                    <a href="javascript:void(0)" onclick="closeStudentIdModal(); openTrackAModal('diagnostic');" style="font-size: 0.84rem; color: var(--navy-primary); text-decoration: underline; margin-right: auto;">
+                        New Applicant? Start with 20-Min Diagnostic →
                     </a>
                     <button type="submit" class="btn-consult" style="padding: 0.65rem 1.4rem; font-size: 0.88rem; border: none;">
                         Verify &amp; Unlock Slots →
@@ -1843,6 +1923,93 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL 5: TRACK B SCOPING INQUIRY ==================== -->
+    <div id="trackBModal" class="modal-overlay" onclick="if(event.target===this) closeModal('trackBModal')">
+        <div class="modal-card modal-card-wide" style="border-top-color: var(--accent-indigo);">
+            <button type="button" class="modal-close-btn" onclick="closeModal('trackBModal')" aria-label="Close">&times;</button>
+            <span class="card-top-badge badge-indigo">✦ Track B • Research &amp; R&amp;D Advisory Scoping</span>
+            <h3 style="font-size: 1.48rem; color: var(--navy-dark); margin-bottom: 0.45rem;">
+                Request Research / Advisory Scoping
+            </h3>
+            <p style="font-size: 0.88rem; color: #475569; margin-bottom: 1.1rem; line-height: 1.55;">
+                Share your research, mathematical modelling, or R&amp;D architecture objectives. Dr. Dhabalendu Samanta reviews every scoping brief directly.
+            </p>
+
+            <form id="trackBDispatchForm" onsubmit="handleTrackBSubmit(event)">
+                <div class="inbuilt-form-grid">
+                    <div class="form-group">
+                        <label>Your Full Name * <span style="font-size: 0.72rem; color: #15803d; font-weight: 600; text-transform: none; letter-spacing: normal;">(🔒 Strictly Confidential)</span></label>
+                        <input type="text" id="tb_name" required placeholder="e.g., Dr. Priya Menon">
+                    </div>
+                    <div class="form-group">
+                        <label>Institutional / Corporate Email *</label>
+                        <input type="email" id="tb_email" required placeholder="e.g., p.menon@org-research.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Affiliated Organization / University *</label>
+                        <input type="text" id="tb_org" required placeholder="e.g., R&amp;D Lab / University Dept.">
+                    </div>
+                    <div class="form-group">
+                        <label>Technical Domain *</label>
+                        <select id="tb_domain" required>
+                            <option value="Mathematics, Modelling & Statistics">Mathematics, Modelling &amp; Statistics</option>
+                            <option value="Science & Engineering">Science &amp; Engineering</option>
+                            <option value="Data Science & Artificial Intelligence">Data Science &amp; Artificial Intelligence</option>
+                            <option value="Quantum Computing">Quantum Computing</option>
+                            <option value="Institutional / Curriculum Collaboration">Institutional / Curriculum Collaboration</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.1rem;">
+                    <label>Problem / Project Summary &amp; Engagement Scope *</label>
+                    <textarea id="tb_summary" rows="4" required placeholder="Summarize your problem formulation, mathematical/computational requirements, deliverables, and target timeline..."></textarea>
+                </div>
+
+                <button type="submit" 
+                        id="trackBSubmitBtn"
+                        class="btn-consult" 
+                        style="background: var(--accent-indigo); border: none; padding: 0.78rem 1.65rem; font-size: 0.90rem;">
+                    Dispatch Advisory Scoping Request →
+                </button>
+
+                <div id="trackBSuccessBox" class="form-success-box">
+                    ✦ Scoping Request Received. Your brief has been dispatched directly to Dr. Samanta. Expect an email response within 24 hours to coordinate next steps.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 6: UNITS II-VI ACCESS POLICY ==================== -->
+    <div id="accessPolicyModal" class="modal-overlay" onclick="if(event.target===this) closeModal('accessPolicyModal')">
+        <div class="modal-card" style="border-top-color: var(--accent-cyan);">
+            <button type="button" class="modal-close-btn" onclick="closeModal('accessPolicyModal')" aria-label="Close">&times;</button>
+            <span class="card-top-badge badge-amber">🔒 Restricted Institutional &amp; Mentorship Access</span>
+            <h3 style="font-size: 1.38rem; color: var(--navy-dark); margin-bottom: 0.6rem;">
+                Linear Algebra Studio: Units II–VI Access Policy
+            </h3>
+            <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin-bottom: 0.9rem;">
+                While <strong>Unit-I (Systems of Linear Equations and Matrices)</strong> is open for unrestricted public exploration, the advanced geometric simulation engines for <strong>Units II–VI</strong> (Vector Spaces, Linear Transformations, Inner Product Spaces, Eigenvalues &amp; Eigenvectors, and SVD/PCA Manifolds) are reserved for:
+            </p>
+            <div class="modal-bullet-box" style="margin-top: 0;">
+                <ul style="margin-top: 0;">
+                    <li><strong>Track A Mentorship Learners:</strong> Guided live during 1-on-1 Winter 2026–27 Cohort &amp; Sprint sessions.</li>
+                    <li><strong>Track B Institutional &amp; R&amp;D Collaborations:</strong> Licensed or demonstrated under formal academic/consultancy scoping.</li>
+                </ul>
+            </div>
+            <div style="display: flex; gap: 0.7rem; flex-wrap: wrap; justify-content: flex-end;">
+                <a href="mailto:dhabalendu@gmail.com?subject=[ASMI%20Studio]%20Units%20II-VI%20Access%20Inquiry" style="font-size: 0.84rem; color: var(--navy-primary); font-weight: 600; align-self: center; margin-right: auto;">
+                    ✉ dhabalendu@gmail.com
+                </a>
+                <button type="button" class="btn-consult" onclick="closeModal('accessPolicyModal'); openTrackAModal('diagnostic');" style="background: var(--navy-primary); border: none; padding: 0.62rem 1.15rem; font-size: 0.84rem;">
+                    Book Diagnostic →
+                </button>
+                <button type="button" class="btn-consult" onclick="closeModal('accessPolicyModal'); openTrackBModal();" style="background: var(--accent-indigo); border: none; padding: 0.62rem 1.15rem; font-size: 0.84rem;">
+                    Institutional Scoping →
+                </button>
+            </div>
+        </div>
+    </div>
     <!-- ==================== FOOTER ==================== -->
     <footer>
         <div style="max-width: 1000px; margin: 0 auto; text-align: center;">

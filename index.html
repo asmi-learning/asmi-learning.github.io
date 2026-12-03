@@ -181,13 +181,13 @@
             cursor: pointer;
         }
 
-        /* HERO SECTION */
+        /* /* HERO SECTION */
         .hero { 
             min-height: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 3.0rem 0 3.4rem; 
+            padding: 2.6rem 0 3.0rem; 
             text-align: center; 
             max-width: 1000px;
             width: 90%;
@@ -195,34 +195,34 @@
         }
         
         .hero-title {
-            font-size: clamp(2.4rem, 4.6vw, 4.0rem);
+            font-size: clamp(2.0rem, 3.4vw, 3.0rem);
             color: var(--navy-primary);
             line-height: 1.15;
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.45rem;
         }
 
         .hero-subtitle-line {
             font-style: italic;
-            font-size: clamp(1.2rem, 2.3vw, 1.7rem);
+            font-size: clamp(1.05rem, 1.75vw, 1.38rem);
             color: var(--navy-primary);
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.25rem;
             white-space: nowrap;
         }
 
         .hero-desc {
-            font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+            font-size: clamp(0.98rem, 1.2vw, 1.12rem);
             color: #475569;
-            max-width: 860px;
-            margin: 0 auto 1.45rem;
+            max-width: 850px;
+            margin: 0 auto 1.35rem;
             line-height: 1.65;
         }
 
         .hero-pillars-strip {
-            font-size: 0.90rem;
+            font-size: 0.88rem;
             font-weight: 700;
             letter-spacing: 0.05em;
             color: var(--navy-primary);
-            margin-bottom: 2.0rem;
+            margin-bottom: 1.8rem;
         }
         .hero-pillars-strip .pillar-sep {
             color: #94a3b8;
@@ -236,9 +236,9 @@
             border: 1.5px solid #cbd5e1;
             border-top: 3.5px solid var(--navy-primary);
             border-radius: 20px;
-            padding: 2.1rem 2.0rem;
+            padding: 2.0rem 2.0rem;
             width: 100%;
-            margin: 0 auto 1.8rem;
+            margin: 0 auto 1.7rem;
             box-shadow: 0 6px 22px rgba(30, 58, 138, 0.04);
             contain: layout;
         }
@@ -247,9 +247,57 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1.6rem;
-            margin-bottom: 1.6rem;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
             flex-wrap: wrap;
+        }
+
+        .hero-photo-wrap {
+            width: 95px;
+            height: 95px;
+            aspect-ratio: 1 / 1;
+            contain: paint layout;
+            border-radius: 50%;
+            border: 3px solid var(--navy-primary);
+            overflow: hidden;
+            background: #e2dcd0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+
+        .hero-photo {
+            width: 95px;
+            height: 95px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-photo-fallback {
+            font-family: 'Cinzel', serif;
+            font-size: 2.0rem;
+            font-weight: 800;
+            color: var(--navy-primary);
+        }
+
+        .hero-meta { text-align: left; }
+
+        .hero-name {
+            font-size: clamp(1.75rem, 2.4vw, 2.2rem);
+            font-weight: 700;
+            color: var(--navy-dark);
+            line-height: 1.1;
+        }
+
+        .hero-credentials-sub {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--navy-primary);
+            font-weight: 600;
+            margin-top: 0.3rem;
         }
 
         .hero-badges-row {
@@ -353,6 +401,7 @@
             border-radius: 20px;
             padding: 2.2rem;
             max-width: 1000px;
+            width: 90%;
             margin: 0 auto 3.5rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.025);
             text-align: left;

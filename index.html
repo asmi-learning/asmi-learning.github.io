@@ -2013,9 +2013,8 @@
     <!-- ==================== FOOTER ==================== -->
     <footer>
         <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
-            <!-- IMPROVEMENT 8: REMOVED "PhD (IIT Delhi)" FROM STATUTORY DISCLAIMER -->
             <div class="legal-shield">
-                <strong>Legal &amp; Regulatory Notice:</strong> ASMI Learning is the independent academic mentorship practice of Dr. Dhabalendu Samanta, operating as an Independent Educational Consultant and Sole Proprietor. ASMI Learning provides advanced supplementary tutoring, conceptual training, and academic advisory. ASMI Learning is not an accredited university, college, or chartered institution, and does not confer formal academic degrees, diplomas, or institutional credits under the UK QAA, US Department of Education, Indian UGC, or any other national or international educational regulatory authority worldwide.
+                <strong>Legal &amp; Regulatory Notice:</strong> ASMI Learning is the independent academic mentorship and advisory practice of Dr. Dhabalendu Samanta, operating as an independent educational and research &amp; development consultant and sole proprietor. ASMI Learning provides advanced academic mentorship, conceptual training, research guidance, and R&amp;D advisory consultancy. ASMI Learning is not an accredited university, college, or chartered institution, and does not confer formal academic degrees, diplomas, or institutional credits under the UK QAA, US Department of Education, Indian UGC, or any other national or international educational regulatory authority worldwide.
             </div>
 
             <div style="margin-bottom: 1.2rem; display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;">
@@ -2029,7 +2028,7 @@
         </div>
     </footer>
 
-    <!-- ROBUST MATHEMATICAL CRUCIBLE, INTAKE & SCHEDULER ENGINE -->
+    <!-- ROBUST MATHEMATICAL CRUCIBLE, MODAL, INTAKE & SCHEDULER ENGINE -->
     <script>
         function _d(arr) {
             return String.fromCharCode.apply(null, arr);
@@ -2075,20 +2074,51 @@
             }
         }
 
-        /* 4(a) SPRINT FORM TOGGLE & DISPATCH */
-        function toggleSprintForm() {
-            const formBox = document.getElementById('sprintFormContainer');
-            const toggleBtn = document.getElementById('sprintToggleBtn');
-            if (formBox.style.display === 'block') {
-                formBox.style.display = 'none';
-                toggleBtn.innerText = 'Request 48-Hour Sprint ↓';
-            } else {
-                formBox.style.display = 'block';
-                toggleBtn.innerText = 'Close Intake Form ↑';
-                formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+        /* UNIFIED MODAL CONTROLLERS */
+        function openModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
         }
 
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        function openTrackAModal(type) {
+            if (type === 'diagnostic') openModal('diagnosticModal');
+            else if (type === 'cohort') openModal('cohortModal');
+            else if (type === 'sprint') openModal('sprintModal');
+        }
+
+        function openTrackBModal() {
+            openModal('trackBModal');
+        }
+
+        function openAccessPolicyModal() {
+            openModal('accessPolicyModal');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                ['diagnosticModal', 'cohortModal', 'sprintModal', 'studentIdModal', 'trackBModal', 'accessPolicyModal'].forEach(closeModal);
+            }
+        });
+
+        document.querySelectorAll('.track-trigger-card').forEach(card => {
+            card.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+
+        /* SPRINT FORM DISPATCH */
         function handleSprintSubmit(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('sprintSubmitBtn');
@@ -2098,7 +2128,7 @@
             submitBtn.disabled = true;
 
             const payload = {
-                service: "Problem-Set & Midterm Diagnostic Sprint",
+                service: "Track A: Focused Diagnostic Sprint (48-Hour Rapid Response)",
                 student_name: document.getElementById('sp_name').value,
                 student_email: document.getElementById('sp_email').value,
                 university: document.getElementById('sp_univ').value,
@@ -2130,13 +2160,13 @@
             });
         }
 
-        /* 4(b) CRUCIBLE FORM TOGGLE & DISPATCH */
+        /* CRUCIBLE FORM TOGGLE & DISPATCH */
         function toggleCrucibleForm() {
             const formBox = document.getElementById('crucibleFormContainer');
             const toggleBtn = document.getElementById('crucibleToggleBtn');
             if (formBox.style.display === 'block') {
                 formBox.style.display = 'none';
-                toggleBtn.innerText = '💡 Think You Have Solved It? Dispatch Proof for Review ↓';
+                toggleBtn.innerText = '💡 Think You’ve Solved It? Submit Your Proof for Review ↓';
             } else {
                 formBox.style.display = 'block';
                 toggleBtn.innerText = 'Close Proof Dispatch Form ↑';
@@ -2185,20 +2215,7 @@
             });
         }
 
-        /* 4(c) FREE 20-MIN DIAGNOSTIC FORM TOGGLE & DISPATCH */
-        function toggleTrialForm() {
-            const formBox = document.getElementById('trialFormContainer');
-            const toggleBtn = document.getElementById('trialFormToggleBtn');
-            if (formBox.style.display === 'block') {
-                formBox.style.display = 'none';
-                toggleBtn.innerText = 'Open Diagnostic Request Form ↓';
-            } else {
-                formBox.style.display = 'block';
-                toggleBtn.innerText = 'Close Diagnostic Request Form ↑';
-                formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
-
+        /* FREE 20-MIN DIAGNOSTIC CONSULTATION DISPATCH */
         function handleTrialSubmit(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('trialSubmitBtn');
@@ -2208,7 +2225,7 @@
             submitBtn.disabled = true;
 
             const payload = {
-                service: "Free 20-Minute Diagnostic Consultation & Student ID Vetting",
+                service: "Track A: Complimentary 20-Minute Diagnostic Consultation",
                 student_name: document.getElementById('tr_name').value,
                 student_email: document.getElementById('tr_email').value,
                 university: document.getElementById('tr_univ').value,
@@ -2232,7 +2249,7 @@
                 document.getElementById('trialDispatchForm').reset();
             })
             .catch(error => {
-                const fallbackSubject = encodeURIComponent("[DIAGNOSTIC AUDIT] Request from " + payload.student_name);
+                const fallbackSubject = encodeURIComponent("[20-MIN DIAGNOSTIC] Request from " + payload.student_name);
                 const fallbackBody = encodeURIComponent("Name: " + payload.student_name + "\nEmail: " + payload.student_email + "\nUniversity: " + payload.university + "\nCourse: " + payload.course + "\nGoal: " + payload.roadblock_goal + "\nQuery: " + payload.optional_query);
                 window.location.href = "mailto:dhabalendu@gmail.com?subject=" + fallbackSubject + "&body=" + fallbackBody;
                 
@@ -2241,16 +2258,58 @@
             });
         }
 
-        /* 4(d) STUDENT ID MODAL GATE LOGIC */
+        /* TRACK B SCOPING DISPATCH */
+        function handleTrackBSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('trackBSubmitBtn');
+            const successBox = document.getElementById('trackBSuccessBox');
+
+            submitBtn.innerText = 'Dispatching Scoping Brief...';
+            submitBtn.disabled = true;
+
+            const payload = {
+                service: "Track B: Research Guidance & R&D Consultancy Scoping",
+                contact_name: document.getElementById('tb_name').value,
+                contact_email: document.getElementById('tb_email').value,
+                affiliated_organization: document.getElementById('tb_org').value,
+                technical_domain: document.getElementById('tb_domain').value,
+                project_summary: document.getElementById('tb_summary').value
+            };
+
+            fetch("https://formsubmit.co/ajax/dhabalendu@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                submitBtn.style.display = 'none';
+                successBox.style.display = 'block';
+                document.getElementById('trackBDispatchForm').reset();
+            })
+            .catch(error => {
+                const fallbackSubject = encodeURIComponent("[TRACK B ADVISORY] " + payload.technical_domain + " — " + payload.contact_name);
+                const fallbackBody = encodeURIComponent("Name: " + payload.contact_name + "\nEmail: " + payload.contact_email + "\nOrganization: " + payload.affiliated_organization + "\nDomain: " + payload.technical_domain + "\n\nProject Summary:\n" + payload.project_summary);
+                window.location.href = "mailto:dhabalendu@gmail.com?subject=" + fallbackSubject + "&body=" + fallbackBody;
+                
+                submitBtn.style.display = 'none';
+                successBox.style.display = 'block';
+            });
+        }
+
+        /* STUDENT ID MODAL GATE LOGIC */
         function openStudentIdModal(planName) {
             document.getElementById('modalPlanTitle').innerText = 'Schedule Class Slots: ' + planName;
-            document.getElementById('studentIdModal').style.display = 'flex';
             document.getElementById('modalIdError').style.display = 'none';
             document.getElementById('modal_student_id').value = '';
+            openModal('studentIdModal');
         }
 
         function closeStudentIdModal() {
-            document.getElementById('studentIdModal').style.display = 'none';
+            closeModal('studentIdModal');
         }
 
         function handleStudentIdValidation(e) {

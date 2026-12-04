@@ -114,10 +114,18 @@
             flex-shrink: 0;
         }
         .brand-emblem {
-            width: 46px;
-            height: 46px;
+            width: 56px;
+            height: 56px;
             flex-shrink: 0;
-            filter: drop-shadow(0 3px 8px rgba(30, 58, 138, 0.25));
+            filter: drop-shadow(0 3px 10px rgba(30, 58, 138, 0.28));
+        }
+        @keyframes tesseractSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .tesseract-orbit {
+            transform-origin: 32px 32px;
+            animation: tesseractSpin 24s linear infinite;
         }
         .brand-text-group {
             display: flex;
@@ -125,7 +133,7 @@
         }
         .brand-acronym {
             font-family: 'NormalAmp', 'Cinzel', serif;
-            font-size: 1.45rem;
+            font-size: 1.48rem;
             font-weight: 800;
             letter-spacing: 0.12em;
             color: var(--navy-primary);
@@ -181,13 +189,13 @@
             cursor: pointer;
         }
 
-        /* /* HERO SECTION */
+        /* HERO SECTION */
         .hero { 
             min-height: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 2.6rem 0 3.0rem; 
+            padding: 3.0rem 0 3.5rem; 
             text-align: center; 
             max-width: 1000px;
             width: 90%;
@@ -195,24 +203,24 @@
         }
         
         .hero-title {
-            font-size: clamp(2.0rem, 3.4vw, 3.0rem);
+            font-size: clamp(1.85rem, 2.85vw, 2.45rem);
             color: var(--navy-primary);
-            line-height: 1.15;
+            line-height: 1.18;
             margin-bottom: 0.45rem;
         }
 
         .hero-subtitle-line {
             font-style: italic;
-            font-size: clamp(1.05rem, 1.75vw, 1.38rem);
+            font-size: clamp(0.98rem, 1.45vw, 1.20rem);
             color: var(--navy-primary);
             margin-bottom: 1.25rem;
             white-space: nowrap;
         }
 
         .hero-desc {
-            font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+            font-size: clamp(0.96rem, 1.15vw, 1.08rem);
             color: #475569;
-            max-width: 850px;
+            max-width: 840px;
             margin: 0 auto 1.35rem;
             line-height: 1.65;
         }
@@ -222,7 +230,7 @@
             font-weight: 700;
             letter-spacing: 0.05em;
             color: var(--navy-primary);
-            margin-bottom: 1.8rem;
+            margin-bottom: 3.3rem;
         }
         .hero-pillars-strip .pillar-sep {
             color: #94a3b8;
@@ -238,7 +246,7 @@
             border-radius: 20px;
             padding: 2.0rem 2.0rem;
             width: 100%;
-            margin: 0 auto 1.7rem;
+            margin: 0 auto 3.3rem;
             box-shadow: 0 6px 22px rgba(30, 58, 138, 0.04);
             contain: layout;
         }
@@ -286,14 +294,14 @@
         .hero-meta { text-align: left; }
 
         .hero-name {
-            font-size: clamp(1.75rem, 2.4vw, 2.2rem);
+            font-size: clamp(1.45rem, 1.9vw, 1.78rem);
             font-weight: 700;
-            color: var(--navy-dark);
-            line-height: 1.1;
+            color: var(--navy-primary);
+            line-height: 1.15;
         }
 
         .hero-credentials-sub {
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             font-style: italic;
             color: var(--navy-primary);
             font-weight: 600;
@@ -360,10 +368,10 @@
             justify-content: space-between;
             gap: 1.0rem;
             box-shadow: 0 6px 20px rgba(30, 58, 138, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .gateway-card:hover {
-            transform: translateY(-2px);
+            border-color: #94a3b8;
             box-shadow: 0 10px 24px rgba(30, 58, 138, 0.08);
         }
         .gateway-card.track-a { border-top: 4px solid var(--navy-primary); }
@@ -661,8 +669,9 @@
         /* ==================== CRUCIBLE STYLES ==================== */
         .crucible-tabs-row {
             display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
+            gap: 6px;
+            flex-wrap: nowrap;
+            justify-content: space-between;
             margin-bottom: 1.5rem;
         }
 
@@ -670,11 +679,12 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             color: var(--slate-body);
-            padding: 0.55rem 1.0rem;
+            padding: 0.48rem 0.68rem;
             border-radius: 8px;
-            font-size: 0.82rem;
+            font-size: 0.77rem;
             font-weight: 700;
             cursor: pointer;
+            white-space: nowrap;
             transition: all 0.2s ease;
         }
 
@@ -689,7 +699,6 @@
             border-color: var(--navy-primary);
             box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
         }
-
         /* ==================== TRACK A & TRACK B INTERACTIVE CARDS ==================== */
         .track-cards-grid {
             display: grid;
@@ -712,7 +721,7 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .track-trigger-card:hover {
-            transform: translateY(-3px);
+            border-color: #94a3b8;
             box-shadow: 0 10px 24px rgba(30, 58, 138, 0.08);
         }
         .track-trigger-card.accent-green { border-top: 4px solid var(--accent-green); }
@@ -725,13 +734,14 @@
             font-weight: 700;
             line-height: 1.3;
             margin-bottom: 0.45rem;
+            text-align: left;
         }
         .track-trigger-desc {
             font-size: 0.84rem;
             color: #64748b;
             line-height: 1.5;
+            text-align: left;
         }
-
         .track-b-scope-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1024,6 +1034,41 @@
         .modal-card-wide {
             max-width: 860px;
         }
+        .modal-card-wide .inbuilt-form-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .mutual-fit-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid var(--accent-green);
+            border-radius: 10px;
+            padding: 0.95rem 1.15rem;
+            margin: 0 0 1.25rem;
+            font-size: 0.86rem;
+            color: #14532d;
+            line-height: 1.55;
+        }
+
+        .success-close-row {
+            margin-top: 0.85rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-modal-close-inline {
+            background: #14532d;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.50rem 1.15rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-modal-close-inline:hover {
+            background: #0f172a;
+        }
 
         .modal-close-btn {
             position: absolute;
@@ -1102,6 +1147,7 @@
                 box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
             }
             .track-cards-grid { grid-template-columns: 1fr; }
+            .crucible-tabs-row { flex-wrap: wrap; justify-content: flex-start; }
         }
 
         @media (max-width: 768px) {
@@ -1129,7 +1175,8 @@
     <nav class="navbar">
         <a href="https://asmi-learning.github.io/" class="brand-logo" aria-label="ASMI Learning Home">
             <!-- COSMIC TESSERACT EMBLEM WITH "ASMI" INSIDE -->
-            <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ASMI Cosmic Tesseract Emblem">
+            <!-- 56px SLOW-ROTATING COSMIC TESSERACT + SUBTLE SILVER TRIDENT + STATIONARY "ASMI" -->
+            <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ASMI Cosmic Tesseract & Trident Emblem">
                 <defs>
                     <radialGradient id="asmiOrbGrad" cx="46%" cy="40%" r="55%">
                         <stop offset="0%" stop-color="#2563eb"/>
@@ -1137,38 +1184,53 @@
                         <stop offset="100%" stop-color="#090d16"/>
                     </radialGradient>
                     <radialGradient id="asmiCoreBackdrop" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#090d16" stop-opacity="0.92"/>
-                        <stop offset="75%" stop-color="#0f172a" stop-opacity="0.72"/>
+                        <stop offset="0%" stop-color="#090d16" stop-opacity="0.90"/>
+                        <stop offset="75%" stop-color="#0f172a" stop-opacity="0.68"/>
                         <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
-                <!-- Celestial Sapphire Orb -->
+                <!-- Celestial Sapphire Universe Orb -->
                 <circle cx="32" cy="32" r="30" fill="url(#asmiOrbGrad)" stroke="#60a5fa" stroke-width="1.4"/>
-                <!-- Subtle Volumetric Starfield -->
+                <!-- Volumetric Starfield -->
                 <circle cx="14" cy="18" r="0.9" fill="#e0f2fe" opacity="0.85"/>
                 <circle cx="50" cy="16" r="1.0" fill="#93c5fd" opacity="0.9"/>
                 <circle cx="13" cy="45" r="0.8" fill="#bae6fd" opacity="0.75"/>
                 <circle cx="51" cy="46" r="0.9" fill="#e0f2fe" opacity="0.8"/>
-                <circle cx="32" cy="9" r="0.8" fill="#ffffff" opacity="0.75"/>
-                <!-- Outer Tesseract Wireframe -->
-                <rect x="13" y="13" width="38" height="38" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.88"/>
-                <!-- 4D Diagonal Connectors -->
-                <g stroke="#38bdf8" stroke-width="1.1" opacity="0.85">
-                    <line x1="13" y1="13" x2="20" y2="20"/>
-                    <line x1="51" y1="13" x2="44" y2="20"/>
-                    <line x1="13" y1="51" x2="20" y2="44"/>
-                    <line x1="51" y1="51" x2="44" y2="44"/>
+                <circle cx="32" cy="8.5" r="0.8" fill="#ffffff" opacity="0.75"/>
+                <circle cx="20" cy="52" r="0.7" fill="#bae6fd" opacity="0.65"/>
+
+                <!-- Whisper-Slow Rotating 4D Tesseract Wireframe -->
+                <g class="tesseract-orbit">
+                    <rect x="13" y="13" width="38" height="38" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.86"/>
+                    <g stroke="#38bdf8" stroke-width="1.05" opacity="0.82">
+                        <line x1="13" y1="13" x2="20" y2="20"/>
+                        <line x1="51" y1="13" x2="44" y2="20"/>
+                        <line x1="13" y1="51" x2="20" y2="44"/>
+                        <line x1="51" y1="51" x2="44" y2="44"/>
+                    </g>
+                    <rect x="20" y="20" width="24" height="24" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.15" opacity="0.88"/>
+                    <circle cx="20" cy="20" r="1.3" fill="#f8fafc"/>
+                    <circle cx="44" cy="20" r="1.3" fill="#f8fafc"/>
+                    <circle cx="20" cy="44" r="1.3" fill="#f8fafc"/>
+                    <circle cx="44" cy="44" r="1.3" fill="#f8fafc"/>
                 </g>
-                <!-- Inner Tesseract Wireframe -->
-                <rect x="20" y="20" width="24" height="24" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.9"/>
-                <!-- Vertex Nodes -->
-                <circle cx="20" cy="20" r="1.35" fill="#f8fafc"/>
-                <circle cx="44" cy="20" r="1.35" fill="#f8fafc"/>
-                <circle cx="20" cy="44" r="1.35" fill="#f8fafc"/>
-                <circle cx="44" cy="44" r="1.35" fill="#f8fafc"/>
-                <!-- Core Contrast Halo + "ASMI" Inside -->
-                <circle cx="32" cy="32" r="14" fill="url(#asmiCoreBackdrop)"/>
-                <text x="32" y="35.3" text-anchor="middle" fill="#ffffff" font-family="'Cinzel', Georgia, serif" font-size="10.2" font-weight="800" letter-spacing="1.1">ASMI</text>
+
+                <!-- Subtle Geometric Silver Trident Shadow Anchored Behind ASMI -->
+                <g fill="none" stroke="#cbd5e1" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+                    <!-- Central Prong & Shaft -->
+                    <line x1="32" y1="11.5" x2="32" y2="53.5" stroke-width="2.1"/>
+                    <polyline points="30,15 32,10.5 34,15" stroke-width="1.5"/>
+                    <!-- Left & Right Curved Prongs -->
+                    <path d="M22.5,15.5 C22.5,24.5 26,27.5 32,27.5 C38,27.5 41.5,24.5 41.5,15.5" stroke-width="1.8"/>
+                    <polyline points="20.8,18.2 22.5,14.2 24.3,18.2" stroke-width="1.4"/>
+                    <polyline points="39.7,18.2 41.5,14.2 43.2,18.2" stroke-width="1.4"/>
+                    <!-- Subtle Crossbar Base -->
+                    <line x1="27" y1="40.5" x2="37" y2="40.5" stroke-width="1.5"/>
+                </g>
+
+                <!-- Core Contrast Halo + Stationary "ASMI" -->
+                <circle cx="32" cy="32" r="13.5" fill="url(#asmiCoreBackdrop)"/>
+                <text x="32" y="35.5" text-anchor="middle" fill="#ffffff" font-family="'Cinzel', Georgia, serif" font-size="10.4" font-weight="800" letter-spacing="1.15">ASMI</text>
             </svg>
             <div class="brand-text-group">
                 <span class="brand-acronym">ASMI LEARNING</span>
@@ -1221,7 +1283,7 @@
             <div class="hero-badges-row">
                 <span class="badge-pill">PhD (Math), IIT Delhi</span>
                 <span class="badge-pill">Former University Professor</span>
-                <span class="badge-pill"><strong>10+ Years</strong> R&amp;D, Ex-Technical Leader, STMicroelectronics</span>
+                <span class="badge-pill"><strong>10 Years</strong> R&amp;D, Ex-Technical Leader, STMicroelectronics</span>
                 <span class="badge-pill"><strong>5</strong> US Patents</span>
                 <a href="https://orcid.org/0000-0003-2341-2430" target="_blank" rel="noopener noreferrer" class="orcid-link" title="Verify Scholarly Publications on ORCID">
                     iD ORCID

@@ -2461,7 +2461,7 @@
                 }, 2500);
             });
         }
-        /* COSMIC 4D TESSERACT + TRIDENT + ASMI LIVING EMBLEM (TUNED 74px PROTOTYPE) */
+        /* COSMIC 4D TESSERACT + WIDE TRIDENT + ASMI LIVING EMBLEM (74px PROTOTYPE) */
         (function initAsmiLogoOrb() {
             const canvas = document.getElementById('asmiLogoCanvas');
             if (!canvas) return;
@@ -2529,10 +2529,10 @@
                 ctx.clip();
 
                 // Layer 1: Luminous Royal Sapphire Cosmos Sphere (Matching LA Studio)
-                const orbGrad = ctx.createRadialGradient(cx - R * 0.18, cy - R * 0.22, R * 0.08, cx, cy, R);
+                const orbGrad = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.20, R * 0.08, cx, cy, R);
                 orbGrad.addColorStop(0, '#2563eb');
-                orbGrad.addColorStop(0.52, '#1e40af');
-                orbGrad.addColorStop(1, '#0b1842');
+                orbGrad.addColorStop(0.50, '#17327d');
+                orbGrad.addColorStop(1, '#09153a');
                 ctx.fillStyle = orbGrad;
                 ctx.fillRect(0, 0, displaySize, displaySize);
 
@@ -2562,60 +2562,60 @@
                     ctx.fill();
                 });
 
-                // Layer 2: Wide Symmetrical Greyed Silver Trident (Cradling "ASMI" in the Center)
+                // Layer 2: Wide Symmetrical Greyed Silver Trident (±0.70R span)
                 ctx.save();
-                ctx.strokeStyle = 'rgba(226, 232, 240, 0.48)';
-                ctx.fillStyle = 'rgba(226, 232, 240, 0.48)';
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.50)';
+                ctx.fillStyle = 'rgba(226, 232, 240, 0.50)';
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
 
                 // Central Shaft & Spear
-                ctx.lineWidth = 2.0;
+                ctx.lineWidth = 2.4;
                 ctx.beginPath();
-                ctx.moveTo(cx, cy - R * 0.68);
-                ctx.lineTo(cx, cy + R * 0.78);
+                ctx.moveTo(cx, cy - R * 0.70);
+                ctx.lineTo(cx, cy + R * 0.80);
                 ctx.stroke();
 
                 // Central Spearhead
                 ctx.beginPath();
-                ctx.moveTo(cx, cy - R * 0.80);
-                ctx.lineTo(cx - 2.6, cy - R * 0.60);
-                ctx.lineTo(cx + 2.6, cy - R * 0.60);
+                ctx.moveTo(cx, cy - R * 0.84);
+                ctx.lineTo(cx - 3.0, cy - R * 0.62);
+                ctx.lineTo(cx + 3.0, cy - R * 0.62);
                 ctx.closePath();
                 ctx.fill();
 
-                // Wide Outer Symmetric Prongs (±0.58R so "ASMI" sits cleanly inside)
-                ctx.lineWidth = 1.8;
+                // Wide Outer Symmetric Prongs
+                ctx.lineWidth = 2.1;
                 ctx.beginPath();
-                ctx.moveTo(cx - R * 0.58, cy - R * 0.40);
-                ctx.bezierCurveTo(cx - R * 0.60, cy + R * 0.08, cx - R * 0.32, cy + R * 0.18, cx, cy + R * 0.18);
-                ctx.bezierCurveTo(cx + R * 0.32, cy + R * 0.18, cx + R * 0.60, cy + R * 0.08, cx + R * 0.58, cy - R * 0.40);
+                ctx.moveTo(cx - R * 0.70, cy - R * 0.40);
+                ctx.bezierCurveTo(cx - R * 0.72, cy + R * 0.14, cx - R * 0.40, cy + R * 0.24, cx, cy + R * 0.24);
+                ctx.bezierCurveTo(cx + R * 0.40, cy + R * 0.24, cx + R * 0.72, cy + R * 0.14, cx + R * 0.70, cy - R * 0.40);
                 ctx.stroke();
 
                 // Outer Prong Tips
                 ctx.beginPath();
-                ctx.moveTo(cx - R * 0.58, cy - R * 0.50);
-                ctx.lineTo(cx - R * 0.58 - 2.1, cy - R * 0.33);
-                ctx.lineTo(cx - R * 0.58 + 2.1, cy - R * 0.33);
+                ctx.moveTo(cx - R * 0.70, cy - R * 0.52);
+                ctx.lineTo(cx - R * 0.70 - 2.5, cy - R * 0.32);
+                ctx.lineTo(cx - R * 0.70 + 2.5, cy - R * 0.32);
                 ctx.closePath();
                 ctx.fill();
 
                 ctx.beginPath();
-                ctx.moveTo(cx + R * 0.58, cy - R * 0.50);
-                ctx.lineTo(cx + R * 0.58 - 2.1, cy - R * 0.33);
-                ctx.lineTo(cx + R * 0.58 + 2.1, cy - R * 0.33);
+                ctx.moveTo(cx + R * 0.70, cy - R * 0.52);
+                ctx.lineTo(cx + R * 0.70 - 2.5, cy - R * 0.32);
+                ctx.lineTo(cx + R * 0.70 + 2.5, cy - R * 0.32);
                 ctx.closePath();
                 ctx.fill();
 
-                // Subtle Crossbar Collar Below Trident Cradle
-                ctx.lineWidth = 1.45;
+                // Crossbar Collar Below Trident Cradle
+                ctx.lineWidth = 1.6;
                 ctx.beginPath();
-                ctx.moveTo(cx - R * 0.16, cy + R * 0.36);
-                ctx.lineTo(cx + R * 0.16, cy + R * 0.36);
+                ctx.moveTo(cx - R * 0.20, cy + R * 0.42);
+                ctx.lineTo(cx + R * 0.20, cy + R * 0.42);
                 ctx.stroke();
                 ctx.restore();
 
-                // Layer 3: Compact Suspended Rotating 4D Tesseract (Cyan Outer + Amber-Gold Inner)
+                // Layer 3: Compact Suspended Rotating 4D Tesseract (Never Touches Boundary)
                 const axw = t * 0.40;
                 const ayw = t * 0.25;
                 const axz = 0.55 + t * 0.16;
@@ -2632,13 +2632,13 @@
                     let y2 = y1 * Math.cos(ayz) - z1 * Math.sin(ayz);
                     let z2 = y1 * Math.sin(ayz) + z1 * Math.cos(ayz);
 
-                    const p4 = 2.8 / (2.8 - w2);
+                    const p4 = 3.6 / (3.6 - w2);
                     const x3 = x2 * p4;
                     const y3 = y2 * p4;
                     const z3 = z2 * p4;
 
-                    const p3 = 3.4 / (3.4 - z3);
-                    const scale = R * 0.225;
+                    const p3 = 4.5 / (4.5 - z3);
+                    const scale = R * 0.155;
                     return [cx + x3 * p3 * scale, cy + y3 * p3 * scale];
                 });
 
@@ -2647,7 +2647,7 @@
                     ctx.moveTo(proj[i][0], proj[i][1]);
                     ctx.lineTo(proj[j][0], proj[j][1]);
                     if (type === 'outer') {
-                        ctx.strokeStyle = 'rgba(56, 189, 248, 0.94)';
+                        ctx.strokeStyle = 'rgba(56, 189, 248, 0.95)';
                         ctx.lineWidth = 1.15;
                     } else if (type === 'inner') {
                         ctx.strokeStyle = 'rgba(251, 191, 36, 0.96)';
@@ -2662,21 +2662,21 @@
                 proj.forEach(([px, py], idx) => {
                     ctx.fillStyle = (idx & 8) ? '#e0f2fe' : '#fde68a';
                     ctx.beginPath();
-                    ctx.arc(px, py, 1.15, 0, Math.PI * 2);
+                    ctx.arc(px, py, 1.05, 0, Math.PI * 2);
                     ctx.fill();
                 });
 
-                // Layer 4: Crisp Stationary "ASMI" Centered Inside the Trident Cradle
+                // Layer 4: Larger "ASMI" Spanning Across the Trident Slightly Above Center
                 ctx.save();
-                ctx.font = '800 10.8px "Cinzel", Georgia, serif';
+                ctx.font = '800 13.5px "Cinzel", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.lineJoin = 'round';
-                ctx.strokeStyle = 'rgba(11, 24, 66, 0.92)';
-                ctx.lineWidth = 2.8;
-                ctx.strokeText('ASMI', cx, cy + 1.0);
+                ctx.strokeStyle = 'rgba(9, 21, 58, 0.92)';
+                ctx.lineWidth = 3.0;
+                ctx.strokeText('ASMI', cx, cy - 2.2);
                 ctx.fillStyle = '#ffffff';
-                ctx.fillText('ASMI', cx, cy + 1.0);
+                ctx.fillText('ASMI', cx, cy - 2.2);
                 ctx.restore();
 
                 ctx.restore();

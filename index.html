@@ -100,7 +100,7 @@
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             z-index: 100;
-            padding: 0.75rem 4%;
+            padding: 0.52rem 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -110,14 +110,16 @@
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.85rem;
             flex-shrink: 0;
         }
         .brand-emblem {
-            width: 56px;
-            height: 56px;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            display: block;
             flex-shrink: 0;
-            filter: drop-shadow(0 3px 10px rgba(30, 58, 138, 0.28));
+            filter: drop-shadow(0 4px 12px rgba(30, 58, 138, 0.30));
         }
         @keyframes tesseractSpin {
             from { transform: rotate(0deg); }
@@ -1175,62 +1177,7 @@
         <a href="https://asmi-learning.github.io/" class="brand-logo" aria-label="ASMI Learning Home">
             <!-- COSMIC TESSERACT EMBLEM WITH "ASMI" INSIDE -->
             <!-- 56px SLOW-ROTATING COSMIC TESSERACT + SUBTLE SILVER TRIDENT + STATIONARY "ASMI" -->
-            <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ASMI Cosmic Tesseract & Trident Emblem">
-                <defs>
-                    <radialGradient id="asmiOrbGrad" cx="46%" cy="40%" r="55%">
-                        <stop offset="0%" stop-color="#2563eb"/>
-                        <stop offset="58%" stop-color="#1e3a8a"/>
-                        <stop offset="100%" stop-color="#090d16"/>
-                    </radialGradient>
-                    <radialGradient id="asmiCoreBackdrop" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#090d16" stop-opacity="0.90"/>
-                        <stop offset="75%" stop-color="#0f172a" stop-opacity="0.68"/>
-                        <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-                <!-- Celestial Sapphire Universe Orb -->
-                <circle cx="32" cy="32" r="30" fill="url(#asmiOrbGrad)" stroke="#60a5fa" stroke-width="1.4"/>
-                <!-- Volumetric Starfield -->
-                <circle cx="14" cy="18" r="0.9" fill="#e0f2fe" opacity="0.85"/>
-                <circle cx="50" cy="16" r="1.0" fill="#93c5fd" opacity="0.9"/>
-                <circle cx="13" cy="45" r="0.8" fill="#bae6fd" opacity="0.75"/>
-                <circle cx="51" cy="46" r="0.9" fill="#e0f2fe" opacity="0.8"/>
-                <circle cx="32" cy="8.5" r="0.8" fill="#ffffff" opacity="0.75"/>
-                <circle cx="20" cy="52" r="0.7" fill="#bae6fd" opacity="0.65"/>
-
-                <!-- Whisper-Slow Rotating 4D Tesseract Wireframe -->
-                <g class="tesseract-orbit">
-                    <rect x="13" y="13" width="38" height="38" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.86"/>
-                    <g stroke="#38bdf8" stroke-width="1.05" opacity="0.82">
-                        <line x1="13" y1="13" x2="20" y2="20"/>
-                        <line x1="51" y1="13" x2="44" y2="20"/>
-                        <line x1="13" y1="51" x2="20" y2="44"/>
-                        <line x1="51" y1="51" x2="44" y2="44"/>
-                    </g>
-                    <rect x="20" y="20" width="24" height="24" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.15" opacity="0.88"/>
-                    <circle cx="20" cy="20" r="1.3" fill="#f8fafc"/>
-                    <circle cx="44" cy="20" r="1.3" fill="#f8fafc"/>
-                    <circle cx="20" cy="44" r="1.3" fill="#f8fafc"/>
-                    <circle cx="44" cy="44" r="1.3" fill="#f8fafc"/>
-                </g>
-
-                <!-- Subtle Geometric Silver Trident Shadow Anchored Behind ASMI -->
-                <g fill="none" stroke="#cbd5e1" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
-                    <!-- Central Prong & Shaft -->
-                    <line x1="32" y1="11.5" x2="32" y2="53.5" stroke-width="2.1"/>
-                    <polyline points="30,15 32,10.5 34,15" stroke-width="1.5"/>
-                    <!-- Left & Right Curved Prongs -->
-                    <path d="M22.5,15.5 C22.5,24.5 26,27.5 32,27.5 C38,27.5 41.5,24.5 41.5,15.5" stroke-width="1.8"/>
-                    <polyline points="20.8,18.2 22.5,14.2 24.3,18.2" stroke-width="1.4"/>
-                    <polyline points="39.7,18.2 41.5,14.2 43.2,18.2" stroke-width="1.4"/>
-                    <!-- Subtle Crossbar Base -->
-                    <line x1="27" y1="40.5" x2="37" y2="40.5" stroke-width="1.5"/>
-                </g>
-
-                <!-- Core Contrast Halo + Stationary "ASMI" -->
-                <circle cx="32" cy="32" r="13.5" fill="url(#asmiCoreBackdrop)"/>
-                <text x="32" y="35.5" text-anchor="middle" fill="#ffffff" font-family="'Cinzel', Georgia, serif" font-size="10.4" font-weight="800" letter-spacing="1.15">ASMI</text>
-            </svg>
+            <canvas id="asmiLogoCanvas" class="brand-emblem" width="74" height="74" role="img" aria-label="ASMI Cosmic Tesseract &amp; Trident Emblem"></canvas>
             <div class="brand-text-group">
                 <span class="brand-acronym">ASMI LEARNING</span>
                 <span class="brand-sub">Advanced Mathematical Mentorship &amp; Research Guidance</span>
@@ -2510,6 +2457,11 @@
                 document.body.removeChild(temp);
                 btnText.innerHTML = "✓ Copied to Clipboard!";
                 setTimeout(() => {
+                    btnText.innerHTML = "📋 Copy: dhabalendu@gmail.com";
+                }, 2500);
+            });
+        }
+        setTimeout(() => {
                     btnText.innerHTML = "📋 Copy: dhabalendu@gmail.com";
                 }, 2500);
             });

@@ -2562,9 +2562,9 @@
                     ctx.fill();
                 });
 
-                // Layer 2: Bold Doubled-Thickness Arrowless Trident Shadow (±0.55R span, cleanly covered by ASMI)
+                // Layer 2: Subtle Architectural Trident Shadow (0.27 opacity, ±0.51R span)
                 ctx.save();
-                ctx.strokeStyle = 'rgba(226, 232, 240, 0.40)';
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.27)';
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
 
@@ -2578,9 +2578,9 @@
                 // Wide U-Cradle Outer Prongs (3.8px, no arrows)
                 ctx.lineWidth = 3.8;
                 ctx.beginPath();
-                ctx.moveTo(cx - R * 0.55, cy - R * 0.44);
-                ctx.bezierCurveTo(cx - R * 0.55, cy + R * 0.08, cx - R * 0.36, cy + R * 0.22, cx, cy + R * 0.22);
-                ctx.bezierCurveTo(cx + R * 0.36, cy + R * 0.22, cx + R * 0.55, cy + R * 0.08, cx + R * 0.55, cy - R * 0.44);
+                ctx.moveTo(cx - R * 0.51, cy - R * 0.44);
+                ctx.bezierCurveTo(cx - R * 0.51, cy + R * 0.08, cx - R * 0.34, cy + R * 0.22, cx, cy + R * 0.22);
+                ctx.bezierCurveTo(cx + R * 0.34, cy + R * 0.22, cx + R * 0.51, cy + R * 0.08, cx + R * 0.51, cy - R * 0.44);
                 ctx.stroke();
 
                 // Crossbar Collar Below Cradle (2.8px)
@@ -2590,7 +2590,7 @@
                 ctx.lineTo(cx + R * 0.16, cy + R * 0.38);
                 ctx.stroke();
                 ctx.restore();
-
+                
                 // Layer 3: Suspended Rotating 4D Tesseract (Cyan Outer + Amber-Gold Inner, ~0.66R max reach)
                 const axw = t * 0.40;
                 const ayw = t * 0.25;
@@ -2642,19 +2642,20 @@
                     ctx.fill();
                 });
 
-                // Layer 4: Larger "ASMI" Comfortably Covering the Trident Left-to-Right
+                // Layer 4: "ASMI" Expanded ~4.5% Horizontally to Clear Both Prongs Cleanly
                 ctx.save();
+                ctx.translate(cx, cy - 1.5);
+                ctx.scale(1.045, 1);
                 ctx.font = '800 16.5px "Cinzel", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.lineJoin = 'round';
                 ctx.strokeStyle = 'rgba(9, 21, 58, 0.90)';
                 ctx.lineWidth = 2.8;
-                ctx.strokeText('ASMI', cx, cy - 1.5);
+                ctx.strokeText('ASMI', 0, 0);
                 ctx.fillStyle = '#ffffff';
-                ctx.fillText('ASMI', cx, cy - 1.5);
+                ctx.fillText('ASMI', 0, 0);
                 ctx.restore();
-
                 ctx.restore();
 
                 // Outer Luminous Sapphire Rim

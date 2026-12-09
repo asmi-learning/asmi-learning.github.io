@@ -173,16 +173,17 @@
         /* CRUCIBLE HOVER & TOUCH DESCRIPTOR */
         .nav-crucible-item {
             position: relative;
+            padding: 0.62rem 0; /* Matches .btn-consult height so tooltip clears adjacent button */
         }
         .crucible-hover-sub {
             position: absolute;
-            top: calc(100% + 5px);
+            top: calc(100% + 7px);
             left: 50%;
             transform: translateX(-50%) translateY(-3px);
             background: var(--navy-primary);
             color: var(--bg-parchment);
             border: 1px solid rgba(247, 243, 234, 0.28);
-            padding: 0.24rem 0.6rem;
+            padding: 0.24rem 0.62rem;
             border-radius: 6px;
             font-size: 0.70rem;
             font-weight: 600;
@@ -195,10 +196,19 @@
             transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
             z-index: 120;
         }
+        .crucible-hover-sub::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px; /* Hover continuity bridge */
+        }
         .nav-crucible-item:hover .crucible-hover-sub,
         .nav-crucible-item:focus-within .crucible-hover-sub {
             opacity: 1;
             visibility: visible;
+            pointer-events: auto;
             transform: translateX(-50%) translateY(0);
         }
         .crucible-mobile-sub {
@@ -207,10 +217,10 @@
             font-weight: 600;
         }
         @media (max-width: 960px), (hover: none) {
+            .nav-crucible-item { padding: 0; }
             .crucible-hover-sub { display: none !important; }
             .crucible-mobile-sub { display: inline; }
         }
-
         .btn-consult {
             background: var(--navy-primary);
             color: #ffffff !important;
@@ -1271,9 +1281,7 @@
             <li><a href="#studio" onclick="this.closest('ul').classList.remove('mobile-open')">3D Studio</a></li>
             <li><a href="#curriculum" onclick="this.closest('ul').classList.remove('mobile-open')">Curriculum</a></li>
             <li class="nav-crucible-item">
-                <a href="#crucible" onclick="this.closest('ul').classList.remove('mobile-open')">
-                    Crucible<span class="crucible-mobile-sub"> &mdash; Challenge Problems</span>
-                </a>
+                <a href="#crucible" onclick="this.closest('ul').classList.remove('mobile-open')">Crucible<span class="crucible-mobile-sub"> &mdash; Challenge Problems</span></a>
                 <span class="crucible-hover-sub" aria-hidden="true">Challenge Problems</span>
             </li>
             <li><a href="#track-a" class="btn-consult" onclick="this.closest('ul').classList.remove('mobile-open')">Mentorship &amp; Advisory</a></li>

@@ -169,6 +169,48 @@
             transition: color 0.15s ease;
         }
         .nav-links a:hover { color: var(--navy-primary); }
+
+        /* CRUCIBLE HOVER & TOUCH DESCRIPTOR */
+        .nav-crucible-item {
+            position: relative;
+        }
+        .crucible-hover-sub {
+            position: absolute;
+            top: calc(100% + 5px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-3px);
+            background: var(--navy-dark);
+            color: #f8fafc;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.70rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+            z-index: 120;
+        }
+        .nav-crucible-item:hover .crucible-hover-sub,
+        .nav-crucible-item:focus-within .crucible-hover-sub {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .crucible-mobile-sub {
+            display: none;
+            color: #475569;
+            font-weight: 600;
+        }
+        @media (max-width: 960px), (hover: none) {
+            .crucible-hover-sub { display: none !important; }
+            .crucible-mobile-sub { display: inline; }
+        }
+
         .btn-consult {
             background: var(--navy-primary);
             color: #ffffff !important;

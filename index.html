@@ -1236,8 +1236,13 @@
         <ul id="mainNavLinks" class="nav-links">
             <li><a href="#archive" onclick="this.closest('ul').classList.remove('mobile-open')">Video Archive</a></li>
             <li><a href="#studio" onclick="this.closest('ul').classList.remove('mobile-open')">3D Studio</a></li>
-            <li><a href="#syllabus" onclick="this.closest('ul').classList.remove('mobile-open')">Syllabus</a></li>
-            <li><a href="#crucible" onclick="this.closest('ul').classList.remove('mobile-open')">Crucible</a></li>
+            <li><a href="#syllabus" onclick="this.closest('ul').classList.remove('mobile-open')">Curriculum</a></li>
+            <li class="nav-crucible-item">
+                <a href="#crucible" onclick="this.closest('ul').classList.remove('mobile-open')">
+                    Crucible<span class="crucible-mobile-sub"> &mdash; Challenge Problems</span>
+                </a>
+                <span class="crucible-hover-sub" aria-hidden="true">Challenge Problems</span>
+            </li>
             <li><a href="#track-a" class="btn-consult" onclick="this.closest('ul').classList.remove('mobile-open')">Mentorship &amp; Advisory</a></li>
         </ul>
     </nav>

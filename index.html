@@ -1208,6 +1208,41 @@
             .inbuilt-form-grid { grid-template-columns: 1fr; }
             .modal-card { padding: 1.5rem 1.2rem; }
         }
+        /* ==================== SITE-WIDE ANTI-COPY PROTECTION ==================== */
+        html,
+        body,
+        body *:not(input):not(textarea):not(select):not(.allow-copy):not(.allow-copy *) {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        .allow-copy,
+        .allow-copy * {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+            -webkit-touch-callout: default !important;
+        }
+
+        img,
+        svg,
+        canvas {
+            -webkit-user-drag: none !important;
+            user-drag: none !important;
+        }
+
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
     </style>
 
     <!-- CALENDLY ASYNC WIDGET SCRIPT -->
@@ -1680,7 +1715,7 @@
 
     <!-- ==================== SECTION 10: DIRECT FACULTY ADVISORY ==================== -->
     <section class="card-shell" style="padding: 0; background: transparent; border: none; box-shadow: none; margin-bottom: 3.5rem;">
-        <div class="direct-inquiry-card">
+        <div class="direct-inquiry-card allow-copy">
             <span class="card-top-badge badge-amber" style="margin-bottom: 0.5rem;">✦ Direct Faculty Advisory &amp; Dispatch</span>
             
             <h4 style="font-size: 1.15rem; color: var(--navy-dark); margin-bottom: 0.35rem;">
@@ -2455,6 +2490,68 @@
                 }, 2500);
             });
         }
+        /* ==================== SITE-WIDE ANTI-COPY ENGINE ==================== */
+        (function () {
+            "use strict";
+
+            function isCopyAllowedTarget(target) {
+                if (!target || !target.tagName) return false;
+                const tag = target.tagName.toUpperCase();
+                if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
+                    return true;
+                }
+                return !!(target.closest && target.closest(".allow-copy"));
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                document.querySelectorAll("img").forEach(function (img) {
+                    img.setAttribute("draggable", "false");
+                });
+            });
+
+            document.addEventListener("contextmenu", function (e) {
+                if (!isCopyAllowedTarget(e.target)) {
+                    e.preventDefault();
+                }
+            });
+
+            document.addEventListener("dragstart", function (e) {
+                e.preventDefault();
+            });
+
+            ["copy", "cut"].forEach(function (evt) {
+                document.addEventListener(evt, function (e) {
+                    if (!isCopyAllowedTarget(e.target)) {
+                        e.preventDefault();
+                    }
+                });
+            });
+
+            document.addEventListener("keydown", function (e) {
+                const key = (e.key || "").toLowerCase();
+                const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+                if (e.keyCode === 123 || key === "f12") {
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (ctrlOrCmd && e.shiftKey && (key === "i" || key === "j" || key === "c")) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (ctrlOrCmd && (key === "u" || key === "s" || key === "p")) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (ctrlOrCmd && (key === "a" || key === "c" || key === "x") && !isCopyAllowedTarget(e.target)) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        })();
         
     </script>
 </body>
